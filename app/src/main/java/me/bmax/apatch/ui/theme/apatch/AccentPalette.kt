@@ -46,7 +46,7 @@ fun findAccentPreset(key: String?): AccentPreset {
 }
 
 fun resolveDynamicAccent(context: Context, darkTheme: Boolean): Color? {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+    return null
     return runCatching {
         val resId = if (darkTheme) {
             android.R.color.system_accent1_300
