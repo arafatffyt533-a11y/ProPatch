@@ -150,7 +150,7 @@ android {
 
     compileSdk = androidCompileSdkVersion
     ndkVersion = androidCompileNdkVersion
-    buildToolsVersion = "35.0.0"
+    buildToolsVersion = "36.1.0"
 
     lint {
         abortOnError = false
