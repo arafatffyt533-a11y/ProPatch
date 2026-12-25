@@ -1,4 +1,4 @@
-name: Build ProPatch APK
+name: Build Full ProPatch APK
 on:
   push:
     branches: [ main ]
@@ -12,12 +12,16 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Build APK
+      - name: Setup Rust & Cargo NDK
+        run: |
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
+          cargo install cargo-ndk
+      - name: Build Full APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug -x cargoBuild
+          ./gradlew assembleDebug
       - name: Upload ProPatch APK
         uses: actions/upload-artifact@v4
         with:
-          name: ProPatch-NewUI-APK
+          name: ProPatch-Full-Working-APK
           path: app/build/outputs/apk/debug/*.apk
