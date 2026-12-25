@@ -677,17 +677,46 @@ private fun InfoCard(state: HomeUiState) {
                 add(InfoRowData(Icons.Rounded.Security, stringResource(R.string.home_selinux_status), selinux))
             }
 
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(12.dp)) {
-            rows.chunked(2).forEach { pair ->
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    pair.forEach { item ->
-                        Column(modifier = Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(Color(0xFFF4F7FF)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Box(modifier = Modifier.size(30.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFFDCE8FF)), contentAlignment = Alignment.Center) {
-                                APIcon(imageVector = item.icon, contentDescription = null, tint = Color(0xFF0052D4), modifier = Modifier.size(16.dp))
-                            }
-                            APText(text = item.label, style = APatchTheme.typography.labelMedium, color = Color(0xFF0052D4))
-                            APText(text = item.value, style = APatchTheme.typography.bodySmall, color = colors.textPrimary, maxLines = 2)
-                        }
+            rows.chunked(2).forEach { pair -> Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { pair.forEach { item -> Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(Color(0xFFF4F7FF)).padding(10.dp)) { APText(item.label, color = Color(0xFF0052D4)); APText(item.value, color = colors.textPrimary, maxLines = 2) } } }; if (false) { val index = 0; val item = pair[0]
+                if (index > 0) {
+                    APDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 13.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(colors.surfaceVariant),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        APIcon(
+                            imageVector = item.icon,
+                            contentDescription = null,
+                            tint = colors.textSecondary,
+                            modifier = Modifier.size(17.dp),
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        APText(
+                            text = item.label,
+                            style = APatchTheme.typography.labelMedium,
+                            color = colors.textSecondary,
+                        )
+                        APText(
+                            text = item.value,
+                            style = if (item.mono) APatchTheme.typography.mono.copy(fontSize = 13.sp, lineHeight = 18.sp) else APatchTheme.typography.bodyMedium,
+                            color = colors.textPrimary,
+                        )
                     }
                 }
             }
