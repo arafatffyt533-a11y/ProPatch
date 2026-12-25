@@ -148,8 +148,8 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
             APText("Developed by Arafat • v1.0.0-ProPatch", color = Color.White)
         }
         Spacer(Modifier.height(8.dp))
-        Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(colors.accentSubtle).padding(14.dp)) {
-            APText("Engine: ProPatch KP • Developer: Arafat", color = colors.accent)
+        Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(APatchTheme.APatchTheme.colors.accentSubtle).padding(14.dp)) {
+            APText("Engine: ProPatch KP • Developer: Arafat", color = APatchTheme.colors.accent)
         }
         Spacer(Modifier.height(8.dp))
                 WarningCard()
@@ -357,8 +357,8 @@ private fun KStatusCard(
     val working = kpState == APApplication.State.KERNELPATCH_INSTALLED
 
     val containerColor = when {
-        isJailbreak -> colors.accentSubtle
-        working -> colors.accent
+        isJailbreak -> APatchTheme.APatchTheme.colors.accentSubtle
+        working -> APatchTheme.colors.accent
         needUpdate -> colors.warning
         else -> colors.surfaceVariant
     }
@@ -526,7 +526,7 @@ private fun APatchAStatusCard(apState: APApplication.State) {
     val working = apState == APApplication.State.ANDROIDPATCH_INSTALLED
 
     val containerColor = when {
-        working -> colors.accent
+        working -> APatchTheme.colors.accent
         warning -> colors.warning
         else -> colors.surfaceVariant
     }
@@ -751,14 +751,14 @@ private fun UpdateCard(newVersion: LatestVersionInfo) {
         val updateDialog = rememberConfirmDialog(onConfirm = { uriHandler.openUri(newVersionUrl) })
         APWarningCard(
             message = stringResource(id = R.string.home_new_apatch_found).format(newVersionCode),
-            color = colors.accentSubtle,
-            contentColor = colors.accent,
-            borderColor = colors.accentBorder,
+            color = APatchTheme.APatchTheme.colors.accentSubtle,
+            contentColor = APatchTheme.colors.accent,
+            borderColor = APatchTheme.colors.accentBorder,
             icon = {
                 APIcon(
                     imageVector = Icons.Rounded.AutoAwesome,
                     contentDescription = null,
-                    tint = colors.accent,
+                    tint = APatchTheme.colors.accent,
                     modifier = Modifier.size(18.dp),
                 )
             },
@@ -794,13 +794,13 @@ private fun APatchLearnMoreCard() {
                 modifier = Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(colors.accentSubtle),
+                    .background(APatchTheme.APatchTheme.colors.accentSubtle),
                 contentAlignment = Alignment.Center,
             ) {
                 APIcon(
                     imageVector = Icons.Rounded.Info,
                     contentDescription = null,
-                    tint = colors.accent,
+                    tint = APatchTheme.colors.accent,
                     modifier = Modifier.size(20.dp),
                 )
             }
