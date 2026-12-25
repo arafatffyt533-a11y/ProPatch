@@ -148,15 +148,6 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
             APText("Developed by Arafat • v1.0.0-ProPatch", color = Color.White)
         }
         Spacer(Modifier.height(8.dp))
-                WarningCard()
-                KStatusCard(state, navigator)
-                if (kpState != APApplication.State.UNKNOWN_STATE && apState != APApplication.State.ANDROIDPATCH_INSTALLED) {
-                    APatchAStatusCard(apState)
-                }
-                if (rememberCheckUpdate()) {
-                    state.newVersionInfo?.let { UpdateCard(it) }
-                }
-                InfoCard(state)
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             APCard(modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(14.dp)) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -171,6 +162,16 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
                 }
             }
         }
+        Spacer(Modifier.height(8.dp))
+                WarningCard()
+                KStatusCard(state, navigator)
+                if (kpState != APApplication.State.UNKNOWN_STATE && apState != APApplication.State.ANDROIDPATCH_INSTALLED) {
+                    APatchAStatusCard(apState)
+                }
+                if (rememberCheckUpdate()) {
+                    state.newVersionInfo?.let { UpdateCard(it) }
+                }
+                InfoCard(state)
                 APatchLearnMoreCard()
             }
         }
