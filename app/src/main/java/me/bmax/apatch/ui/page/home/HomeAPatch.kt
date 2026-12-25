@@ -143,9 +143,9 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
         Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Brush.horizontalGradient(listOf(Color(0xFF0052D4), Color(0xFF4364F7), Color(0xFF6FB1FC)))).padding(18.dp)) {
-            androidx.compose.material3.Text("ProPatch Engine • Active", color = Color.White, style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
+            APText("ProPatch Engine • Active", color = Color.White)
             Spacer(Modifier.height(4.dp))
-            androidx.compose.material3.Text("Custom KernelPatch & Root Manager v1.0.0", color = Color.White.copy(alpha = 0.85f), style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
+            APText("Custom KernelPatch & Root Manager v1.0.0", color = Color.White)
         }
         Spacer(Modifier.height(8.dp))
                 WarningCard()
