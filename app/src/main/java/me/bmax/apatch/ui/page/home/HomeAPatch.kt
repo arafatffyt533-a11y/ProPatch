@@ -677,7 +677,7 @@ private fun InfoCard(state: HomeUiState) {
                 add(InfoRowData(Icons.Rounded.Security, stringResource(R.string.home_selinux_status), selinux))
             }
 
-            rows.chunked(2).forEach { pair -> Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { pair.forEach { item -> Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(Color(0xFFF4F7FF)).padding(10.dp)) { APText(item.label, color = Color(0xFF0052D4)); APText(item.value, color = colors.textPrimary, maxLines = 2) } } }; if (false) { val index = 0; val item = pair[0]
+            rows.chunked(2).forEach { pair -> Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { pair.forEach { item -> Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(Color(0xFFF4F7FF)).padding(10.dp)) { APText(item.label, color = Color(0xFF0052D4)); APText(item.value, color = colors.textPrimary, maxLines = 2) } } } }; val unused = rows.mapIndexed { index, item ->
                 if (index > 0) {
                     APDivider(modifier = Modifier.padding(horizontal = 16.dp))
                 }
