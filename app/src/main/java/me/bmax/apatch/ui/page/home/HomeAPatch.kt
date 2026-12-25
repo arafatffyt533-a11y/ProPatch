@@ -16,7 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column; import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -148,15 +148,8 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
             APText("Developed by Arafat • v1.0.0-ProPatch", color = Color.White)
         }
         Spacer(Modifier.height(8.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Column(modifier = Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(colors.accentSubtle).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                APText("Engine", style = APatchTheme.typography.bodySmall, color = colors.accent)
-                APText("ProPatch KP", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
-            }
-            Column(modifier = Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(colors.accentSubtle).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                APText("Developer", style = APatchTheme.typography.bodySmall, color = colors.accent)
-                APText("Arafat", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
-            }
+        Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(colors.accentSubtle).padding(14.dp)) {
+            APText("Engine: ProPatch KP • Developer: Arafat", color = colors.accent)
         }
         Spacer(Modifier.height(8.dp))
                 WarningCard()
