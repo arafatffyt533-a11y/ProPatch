@@ -145,7 +145,7 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
         Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Brush.horizontalGradient(listOf(Color(0xFF0052D4), Color(0xFF4364F7), Color(0xFF6FB1FC)))).padding(18.dp)) {
             APText("ProPatch Engine • Active", color = Color.White)
             Spacer(Modifier.height(4.dp))
-            APText("Custom KernelPatch & Root Manager v1.0.0", color = Color.White)
+            APText("Developed by Arafat • v1.0.0-ProPatch", color = Color.White)
         }
         Spacer(Modifier.height(8.dp))
                 WarningCard()
@@ -157,6 +157,20 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
                     state.newVersionInfo?.let { UpdateCard(it) }
                 }
                 InfoCard(state)
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            APCard(modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(14.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    APText("Engine", style = APatchTheme.typography.bodySmall, color = colors.accent)
+                    APText("ProPatch KP", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
+                }
+            }
+            APCard(modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(14.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    APText("Developer", style = APatchTheme.typography.bodySmall, color = colors.accent)
+                    APText("Arafat", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
+                }
+            }
+        }
                 APatchLearnMoreCard()
             }
         }
