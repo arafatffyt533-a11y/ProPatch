@@ -149,17 +149,13 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
         }
         Spacer(Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            APCard(modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(14.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    APText("Engine", style = APatchTheme.typography.bodySmall, color = colors.accent)
-                    APText("ProPatch KP", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
-                }
+            Column(modifier = Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(colors.accentSubtle).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                APText("Engine", style = APatchTheme.typography.bodySmall, color = colors.accent)
+                APText("ProPatch KP", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
             }
-            APCard(modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(14.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    APText("Developer", style = APatchTheme.typography.bodySmall, color = colors.accent)
-                    APText("Arafat", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
-                }
+            Column(modifier = Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(colors.accentSubtle).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                APText("Developer", style = APatchTheme.typography.bodySmall, color = colors.accent)
+                APText("Arafat", style = APatchTheme.typography.titleSmall, color = colors.textPrimary)
             }
         }
         Spacer(Modifier.height(8.dp))
