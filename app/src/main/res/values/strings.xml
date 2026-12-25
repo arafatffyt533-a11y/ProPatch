@@ -57,7 +57,7 @@
     <string name="settings_check_update">Check for updates</string>
     <string name="settings_check_update_summary">Automatically check for updates when opening the app</string>
 
-    <string name="home_learn_apatch">ProPatch • Built by Arafat</string>
+    <string name="home_learn_apatch">ProPatch - Built by Arafat</string>
     <string name="home_click_to_learn_apatch">Learn about the features of APatch and how to use</string>
 
     <string name="about_source_code"><![CDATA[<p>View source code at %1$s<p/>Join our %2$s channel<p/>Join our %3$s group]]></string>
@@ -366,7 +366,7 @@
     <string name="mode_uninstall_method_all_summary">Restore stock images and remove all related files</string>
     <string name="mode_uninstall_method_restore_summary">Restore the partition to stock and remove system patches</string>
     <string name="mode_uninstall_method_ap_only_summary">Remove system patches without modifying the partition</string>
-    <string name="about_summary">ProPatch v1.0.0 • Developed by Arafat</string>
+    <string name="about_summary">ProPatch v1.0.0 - Developed by Arafat</string>
     <string name="home_dialog_restore_image">Restore Images</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_summary">Choose theme mode</string>
