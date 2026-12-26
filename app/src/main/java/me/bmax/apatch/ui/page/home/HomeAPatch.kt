@@ -149,7 +149,7 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
         }
         Spacer(Modifier.height(8.dp))
         Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFFE8F0FE)).padding(14.dp)) {
-            APText("Engine: ProPatch KP • Developer: Arafat", color = Color(0xFF0052D4))
+            APText("Device: Infinix HOT 60i  |  Engine: ProPatch KP (By Arafat)", color = Color(0xFF0052D4))
         }
         Spacer(Modifier.height(8.dp))
                 WarningCard()
@@ -635,7 +635,7 @@ private fun APatchAStatusCard(apState: APApplication.State) {
 }
 
 @Composable
-private fun WarningCard() {
+private fun WarningCard() { if (true) return
     var show by rememberSaveable { mutableStateOf(apApp.getBackupWarningState()) }
     if (show) {
         APWarningCard(
@@ -732,7 +732,7 @@ private data class InfoRowData(
 )
 
 @Composable
-private fun UpdateCard(newVersion: LatestVersionInfo) {
+private fun UpdateCard(newVersion: LatestVersionInfo) { if (true) return
     val currentVersionCode = managerVersion.second
     val newVersionCode = newVersion.versionCode
     val newVersionUrl = newVersion.downloadUrl
