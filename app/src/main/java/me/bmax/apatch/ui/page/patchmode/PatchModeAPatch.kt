@@ -213,7 +213,7 @@ fun PatchModeAPatch(viewModel: PatchModeViewModel = viewModel()) {
                     }
                 }
 
-                APSettingsGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
+                APSettingsGroup(title = "ProPatch Boot Patcher • Arafat") { ActionItem(title = "Arafat KernelPatch Engine", summary = "Output: propatch_patched_1.0.0.img", onClick = {}) }; APSettingsGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
                     radioOptions.forEach { option ->
                         val isSelected = state.selectedOption?.javaClass == option.javaClass
                         ActionItem(
