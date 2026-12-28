@@ -149,7 +149,7 @@ internal fun HomeScreenAPatch(modifier: Modifier, viewModel: HomeViewModel) {
         }
         Spacer(Modifier.height(8.dp))
         Column(modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFFE8F0FE)).padding(14.dp)) {
-            APText("Device: Infinix HOT 60i  |  Engine: ProPatch KP (By Arafat)", color = Color(0xFF0052D4))
+            APText("Device: ${android.os.Build.MODEL}  |  Engine: ProPatch KP (By Arafat)", color = Color(0xFF0052D4))
         }
         Spacer(Modifier.height(8.dp))
                 WarningCard()
@@ -677,7 +677,7 @@ private fun InfoCard(state: HomeUiState) {
                 add(InfoRowData(Icons.Rounded.Security, stringResource(R.string.home_selinux_status), selinux))
             }
 
-            rows.chunked(2).forEach { pair -> androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) { pair.forEach { item -> Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(Color(0xFFF4F7FF)).padding(10.dp)) { APText(item.label, color = Color(0xFF0052D4)); APText(item.value, color = colors.textPrimary, maxLines = 2) } } } }; if (false) rows.forEachIndexed { index, item ->
+            rows.chunked(2).forEach { pair -> androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) { pair.forEach { item -> Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(Color(0xFFF4F7FF)).padding(10.dp)) { APText(item.label, color = Color(0xFF0052D4)); APText(item.value, color = Color(0xFF0F172A), maxLines = 2) } } } }; if (false) rows.forEachIndexed { index, item ->
                 if (index > 0) {
                     APDivider(modifier = Modifier.padding(horizontal = 16.dp))
                 }
