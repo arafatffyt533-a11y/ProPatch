@@ -213,7 +213,7 @@ fun PatchModeAPatch(viewModel: PatchModeViewModel = viewModel()) {
                     }
                 }
 
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(18.dp)).background(Brush.horizontalGradient(listOf(Color(0xFF0052D4), Color(0xFF4364F7)))).padding(16.dp)) { APText("ProPatch Boot Engine • Arafat", color = Color.White); Spacer(Modifier.height(4.dp)); APText("Output: propatch_patched_1.0.0.img", color = Color.White) }; Spacer(Modifier.height(10.dp)); APSettingsGroup(title = "ProPatch Boot Patcher • Arafat") { ActionItem(title = "Arafat KernelPatch Engine", summary = "Output: propatch_patched_1.0.0.img", onClick = {}) }; APSettingsGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
+                APSettingsGroup(title = "ProPatch Boot Patcher • Arafat") { ActionItem(title = "Arafat KernelPatch Engine", summary = "Output: propatch_patched_1.0.0.img", onClick = {}) }; APSettingsGroup(modifier = Modifier.padding(horizontal = 16.dp)) {
                     radioOptions.forEach { option ->
                         val isSelected = state.selectedOption?.javaClass == option.javaClass
                         ActionItem(
